@@ -9,6 +9,15 @@ once a first release is cut. Until then every entry lives under
 
 ## [Unreleased]
 
+### Added
+
+- **Stand van zaken en visie voor de demo van januari 2027.**
+  `docs/explanation/status-2026-12.md` (wat werkt, wat half af is, wat
+  veroudert; gemeten op 2026-12-04), `docs/explanation/vision-2027-01-demo.md`
+  (de organisatie als kaart: een voorstel met mijlpalen en open vragen) en
+  `docs/reference/roadmap.yml` (de fasen en wat "af" betekent, als data).
+  Alleen documentatie; er verandert geen gedrag.
+
 ## [0.12.2] - 2026-09-28
 
 ### Fixed

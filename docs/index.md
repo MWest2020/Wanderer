@@ -37,6 +37,8 @@ merits.
 
 ## Reference
 
+- [**Roadmap**](reference/roadmap.yml) — the phases, the current one
+  and what done means for it, as data.
 - [**Findings reference**](reference/findings.md) — every ProbeID,
   severity, and attribute shape. Use this when interpreting output or
   when writing code that consumes findings.
@@ -58,6 +60,11 @@ merits.
 
 ## Explanation
 
+- [**Status, December 2026**](explanation/status-2026-12.md) — what
+  works, what is half-built and what is rotting, measured on 2026-12-04.
+- [**Vision for the January 2027 demo**](explanation/vision-2027-01-demo.md)
+  — the organisation as a map: a proposal, with milestones and open
+  questions.
 - [**Architecture**](explanation/architecture.md) — how the components
   fit together, key design decisions, how to add a probe.
 - [**Agent**](explanation/agent.md) — `wanderer agent` host-side

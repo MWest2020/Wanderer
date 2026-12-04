@@ -1,0 +1,24 @@
+# Roadmap, as data. Drafted 2026-12-04 by the coding session from this
+# repository's own docs, releases and tests, for the overview at
+# westerweel.work/nu/. Mark reviews and corrects it; until then it is a
+# proposal. An item is "done" only with evidence (a PR, issue or doc);
+# everything else is "open".
+# Schema: project, goal, current (a phase id), phases [id, name, summary], and
+# done_means for the current phase [item, status done|open, evidence].
+project: wanderer
+goal: "Show an organisation where its digital infrastructure is not sovereign, starting from what it actually runs, with evidence behind every verdict."
+current: demo-map
+phases:
+  - {id: perimeter, name: "Outside view", summary: "probes on public signals, findings as the contract, the wand rule pack"}
+  - {id: inside, name: "Inside view", summary: "the agent: inventory, configured egress, opt-in runtime flows"}
+  - {id: answer, name: "Answer first", summary: "seven flows as plain questions, fleet, drift, a public demo page"}
+  - {id: demo-map, name: "The organisation as a map", summary: "one clickable picture per organisation, every line proven, for the January 2027 demo"}
+done_means:
+  - {item: "Vision recalibrated with Mark: the five open questions answered", status: open, evidence: "https://github.com/MWest2020/Wanderer/blob/main/docs/explanation/vision-2027-01-demo.md#open-questions"}
+  - {item: "Housekeeping from the December status: stale docs, stray files, dependency pins", status: open, evidence: "https://github.com/MWest2020/Wanderer/blob/main/docs/explanation/status-2026-12.md#what-is-rotting"}
+  - {item: "A map document per organisation (nodes, edges, facts with finding IDs), generated from the store", status: open, evidence: "https://github.com/MWest2020/Wanderer/blob/main/docs/explanation/vision-2027-01-demo.md#milestones-to-mid-january"}
+  - {item: "One self-contained HTML page: the map, click-through to evidence, the 'now' overlay", status: open, evidence: "https://github.com/MWest2020/Wanderer/blob/main/docs/explanation/vision-2027-01-demo.md#milestones-to-mid-january"}
+  - {item: "Wand rules that score egress findings, and hosts on the map", status: open, evidence: "https://github.com/MWest2020/Wanderer/blob/main/docs/explanation/vision-2027-01-demo.md#which-rules-produce-facts-on-which-part-of-the-map"}
+  - {item: "The agent can show what it would send before it sends anything", status: open, evidence: "https://github.com/MWest2020/Wanderer/blob/main/docs/explanation/vision-2027-01-demo.md#inside-and-outside"}
+  - {item: "The fictional organisation as a fixture, with the 'since' and 'what if' overlays and a one-page brief", status: open, evidence: "https://github.com/MWest2020/Wanderer/blob/main/docs/explanation/vision-2027-01-demo.md#the-demo-story"}
+  - {item: "The demo script run end to end on a released version", status: open, evidence: "https://github.com/MWest2020/Wanderer/blob/main/docs/explanation/vision-2027-01-demo.md#milestones-to-mid-january"}
