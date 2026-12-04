@@ -67,7 +67,7 @@ store, so the map cannot say more than the findings do.
 | Domain to certificate authority | `tls.issuer`, `tls.validity`, `dns.caa` | `wand.juridisch.cert_issuer_eea`, `wand.operationeel.cert_validity`, `wand.operationeel.caa_restricts_issuance` |
 | Network path | `transit.hop` | `wand.transit.eu_path` |
 | Website to third parties | `http.third_party`, `ip.asn` | `wand.technologie.third_parties_eea` |
-| Domain to registrar and holder | `whois.*`, `dns.soa` | `wand.juridisch.registrar_jurisdiction`, `wand.accountability.*`, `wand.operationeel.domain_expiry` |
+| Who answers for the domain | `whois.*`, `dns.soa`, `http.securitytxt` | `wand.juridisch.registrar_jurisdiction`, `wand.accountability.registrant_identifiable`, `wand.accountability.no_reseller`, `wand.accountability.soa_rname`, `wand.accountability.securitytxt`, `wand.operationeel.domain_expiry` |
 | Standards on a domain | `internetnl.*` | `wand.standards.*` |
 | Host to package vendors | `inventory.packages.*` | `wand.host.eu_package_origin`, `wand.host.no_us_telemetry_packages` |
 | Host to telemetry | `inventory.systemd.service` | `wand.host.no_us_telemetry_services` |
@@ -95,7 +95,8 @@ Rules:
   raw evidence and, when red or amber, the remediation sentence the
   rule pack already carries.
 - The colours themselves come from the existing verdict palette, which
-  is tested to be distinguishable without colour vision
+  is tested for contrast under normal vision and under simulated
+  protanopia, deuteranopia and tritanopia
   (`internal/ui/palette_test.go`). Red, amber and green are the meaning,
   not new hex values.
 - Labels: **proven** for a finding observed directly (a DNS answer, a
@@ -156,9 +157,9 @@ the last two are to build:
 | Read-only: the agent never changes the host | holds (`docs/explanation/agent.md`) |
 | Outbound only: the agent calls the core over HMAC-signed HTTPS; the core never calls in | holds (ADR-0007) |
 | No secrets leave: the egress probe passes every value through a redactor before it becomes a finding | holds (ADR-0008) |
-| Opt-in per source: each inspector is switched on in the agent's config; eBPF and Nextcloud are off by default | holds (ADR-0010) |
+| Opt-in per source: every inspector and the egress probe are off until switched on in the agent's config | holds (`internal/agent/config.go`; ADR-0010 for eBPF) |
 | Show before send: the operator can print exactly what would be sent, and send nothing | to build |
-| The core can run inside the organisation, and the map is a file, never a hosted page | core holds; the map is to build |
+| The core can run inside the organisation, and the map is a file that never has to go to a third-party service | core holds; the map is to build |
 
 ## The demo story
 
