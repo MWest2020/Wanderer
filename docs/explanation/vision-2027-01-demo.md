@@ -1,13 +1,18 @@
 ---
 status: draft
-last_reviewed: 2026-12-04
+last_reviewed: 2026-12-07
 ---
 
 # Vision for the January 2027 demo: the organisation as a map
 
-A proposal, written 2026-12-04. Nothing in it is built or decided. It
-rests on [the December status](status-2026-12.md); the open items are
-in [`docs/reference/roadmap.yml`](../reference/roadmap.yml).
+Written 2026-12-04 and recalibrated on 2026-12-07 (milestone M0, see
+[Recalibration](#recalibration-2026-12-07)). The five open questions are
+not answered yet; their defaults are in force until they are (issue
+[#12](https://github.com/MWest2020/Wanderer/issues/12)). It rests on
+[the December status](status-2026-12.md); the open items are in
+[`docs/reference/roadmap.yml`](../reference/roadmap.yml), and the map
+itself is specified in the OpenSpec change
+[`organisation-map`](../../openspec/changes/organisation-map/proposal.md).
 
 ## The idea in one paragraph
 
@@ -193,6 +198,25 @@ The claim of the demo: a sovereignty picture that starts from what an
 organisation runs, not from what it declared, and that proves every
 line.
 
+## Recalibration (2026-12-07)
+
+M0 checked the vision against the repository and against the defaults
+of the open questions. What holds, and what moved:
+
+| Topic | Before | Now | Why |
+| --- | --- | --- | --- |
+| Open questions | open, defaults proposed | defaults in force: a CISO audience, fixtures plus an optional live scan of a domain Mark owns, today's agent only, `voldoende` amber, a file first | no answer on #12; work goes on with the defaults and changes course if an answer differs |
+| What drops first if late | "what if", then the brief | "since", then the "what if" overlay; the brief stays | with a CISO audience the brief and "what if" lead (question 1); "since" is the least needed for that reader |
+| Layout | free graph, layered layout as fallback | layered layout (organisation, domains and hosts, parties, jurisdictions) by default; no free graph for January | deterministic, readable at any size, and testable with golden files |
+| When two findings are one party | the main risk of M1 | a fixed identity key per party kind (AS number, registrable domain, issuer organisation, registry host); never by similar names | a wrong merge is a claim the evidence does not make; a split is visible and honest |
+| Fixture | a fictional municipality on example domains | the same, on reserved names only: RFC 2606 domains, RFC 5737 and RFC 3849 address ranges, private-use AS numbers | names no real party, works offline |
+| Linking a domain to its host (M3) | "without guessing" | a shared address (derived) needs a host-address finding the agent does not emit today; it joins the M3 agent change, and until then only a declared link (hypothesis) is drawn | the agent reports inventory and egress, not its own addresses |
+| Toolchain | Go 1.25 | Go 1.25 until after the demo | the newest releases of five dependencies need Go 1.26; nothing for the demo does |
+| Map specification | this page | the OpenSpec change `organisation-map` (proposal, design, spec, tasks per milestone) | M0 deliverable |
+
+The story, the inside/outside split, the colour table and the milestone
+dates are unchanged.
+
 ## Milestones to mid-January
 
 Sizes: S is up to one day of agent work, M two to three days, L four to
@@ -203,18 +227,20 @@ page gets its own Playwright spec.
 | --- | --- | --- | --- | --- |
 | M0 | 2026-12-11 | Vision recalibrated; OpenSpec proposal for the map; housekeeping from the status document | S | Scope stays open too long |
 | M1 | 2026-12-18 | Map model: `wanderer map <organisation>` writes the map document (nodes, edges, facts with finding IDs) from the store, for outside findings | M | Deciding when two findings name the same party (one vendor, many hostnames) |
-| M2 | 2026-12-24 | Page: one self-contained HTML file with the map, click-through to facts and evidence, and the "now" overlay | L | Automatic layout that stays readable beyond about twenty nodes |
+| M2 | 2026-12-24 | Page: one self-contained HTML file with the map, click-through to facts and evidence, and the "now" overlay | L | The layered layout staying readable beyond about forty nodes |
 | M3 | 2027-01-02 | Inside: wand rules over `egress.*`, host nodes on the map, a link between a domain and the host behind it, "show before send" | M | Linking outside to inside without guessing; eBPF on the demo host |
-| M4 | 2027-01-09 | Story: the fictional organisation as a fixture, the "since" and "what if" overlays, the one-page brief | M | The scenario overlay overclaims; it must stay labelled as derived |
+| M4 | 2027-01-09 | Story: the fictional organisation as a fixture, the "what if" overlay, the one-page brief, the "since" overlay | M | The scenario overlay overclaims; it must stay labelled as derived |
 | M5 | 2027-01-14 | Rehearsal: release, deploy, a full run of the demo script, fixes | S | Holiday weeks leave no slack before this |
 
 Risks that span milestones:
 
 - **Time.** Six weeks including the holidays. If it runs late, M4 drops
-  "what if" first, then the brief; steps 1 to 4 of the story are the
-  demo.
-- **Layout.** The fallback is a fixed, layered layout (organisation,
-  services, parties, jurisdictions) instead of a free graph.
+  "since" first, then "what if"; the brief stays, because the audience
+  is a CISO. Steps 1 to 4 and 7 of the story are then the demo.
+- **Layout.** The layered layout (organisation, domains and hosts,
+  parties, jurisdictions) is the default since the recalibration; the
+  evidence list under the picture is the complete view when a column
+  grows long.
 - **Evidence discipline.** A generated map must not look more certain
   than the findings. Grey and the three labels are the guard, and they
   are tested.
@@ -233,7 +259,9 @@ Risks that span milestones:
 
 ## Open questions
 
-Each has a default that holds until answered.
+Each has a default that holds until answered. Asked on
+[#12](https://github.com/MWest2020/Wanderer/issues/12) on 2026-12-04;
+unanswered on 2026-12-07, so M0 and M1 proceed with the defaults.
 
 1. Who is the audience in January: a CISO or board member, or
    engineers? Default: a CISO; the brief and the "what if" overlay lead.

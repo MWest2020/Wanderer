@@ -51,6 +51,13 @@ once a first release is cut. Until then every entry lives under
 
 ### Added
 
+- **OpenSpec change `organisation-map`** (milestone M0 of the January
+  demo): proposal, design, spec and tasks per milestone for
+  `wanderer map`, the map document, its overlays, the self-contained page
+  and the one-page brief. The vision is recalibrated with the defaults of
+  issue #12 in force: the brief stays if time runs short, the layered
+  layout is the default, and party identity uses fixed keys. Only
+  documentation; no behaviour changes.
 - **Stand van zaken en visie voor de demo van januari 2027.**
   `docs/explanation/status-2026-12.md` (wat werkt, wat half af is, wat
   veroudert; gemeten op 2026-12-04), `docs/explanation/vision-2027-01-demo.md`
