@@ -25,10 +25,24 @@ once a first release is cut. Until then every entry lives under
 
 ### Removed
 
+- **Stray files in the repository root** (M0 housekeeping, from the
+  December status): `run-report.json`, `.habitat/`, `.scratch-genhtpasswd/`,
+  `scratch-genhtpasswd-tmp/`, `tmp_contrast/` (a throwaway Go package that
+  CI compiled and tested) and `tmp_contrast.py`. `.gitignore` keeps them
+  out from now on.
 - **`middleware.RealIP` in the API router.** chi v5.5.0 deprecates it: it
   rewrites `RemoteAddr` from client-controlled headers. Nothing in
   Wanderer reads the client address, so it goes rather than being
   replaced.
+
+### Fixed
+
+- **Stale documentation.** `docs/explanation/agent.md` and the README no
+  longer call the Docker inspector a placeholder (it lists containers and
+  images and has wand rules), the agent page names the egress probe, and
+  `docs/index.md` says wand scores instead of DICTU scores. The task note
+  `tasks/2026-09-22-cli-assess-correlatie.md` is closed: its fix and test
+  were already in the code.
 
 ### Added
 

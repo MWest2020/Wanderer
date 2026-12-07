@@ -25,15 +25,15 @@ internetnl.* findings imported — not measured", terwijl de
 bevindingen in dezelfde database staan.
 
 ## Scope — ONLY this
-- [ ] 1.1 `cmd/wanderer/assess.go` gebruikt
+- [x] 1.1 `cmd/wanderer/assess.go` gebruikt
   `st.FindingsForAssessment(ctx, scan)` in plaats van
   `scan.Findings`, net als de andere vier aanroepers.
-- [ ] 1.2 Een test op CLI-niveau: importeer web + mail op een doel,
+- [x] 1.2 Een test op CLI-niveau: importeer web + mail op een doel,
   beoordeel een perimeter-scan via het commando, en verwacht dat
   `wand.standards.rpki` tien tests ziet en `wand.standards.ipv6`
   negen. Controleer hem één keer mét de reparatie eruit en zeg in je
   rapport dat je dat deed.
-- [ ] 1.3 Kijk de overige aanroepers van `assessor.Assess(` na
+- [x] 1.3 Kijk de overige aanroepers van `assessor.Assess(` na
   (`grep -rn 'assessor.Assess(' --include='*.go' .`). Op dit moment:
   api.go, mcp/tools.go, scheduler/assess.go, ui.go (2x) gebruiken de
   correlatie; `internal/fixtures/seed.go` gebruikt `persisted` — kijk
@@ -43,3 +43,12 @@ bevindingen in dezelfde database staan.
 ## Done means
 `go build ./...`, `go vet ./...`, `go test ./...` groen. Lint kun je
 niet draaien; zeg dat, ik meet na. Budget is $5.
+
+## Closed 2026-12-07
+
+Checked against the code during the M0 housekeeping: 1.1 is in
+`cmd/wanderer/assess.go` (`st.FindingsForAssessment(ctx, scan)`), 1.2 is
+`cmd/wanderer/assess_correlation_test.go`, and 1.3 holds: every other
+caller of `assessor.Assess(` uses the correlated findings, and
+`internal/fixtures/seed.go` scores the findings it just seeded, which is
+correct for fixture data.
