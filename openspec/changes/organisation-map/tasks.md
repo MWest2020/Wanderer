@@ -46,8 +46,10 @@
       addresses (3.4); nothing else.
 - [ ] 3.3 Configured egress labelled `derived`, runtime flows `proven`.
 - [ ] 3.4 (Separate change) wand rules over `egress.*`, the agent's
-      "show before send", and a host-address finding from the agent; the
-      map picks them up with no change here.
+      "show before send", and a host-address finding from the agent. The
+      map picks up the new egress verdicts with no change here; the
+      host-address finding unblocks the derived matcher and its label
+      entry in 3.2, which do need code here.
 
 ## 4. Story (M4, due 2027-01-09)
 - [ ] 4.1 Fixture scenario `voorbeeldstad`: the fictional municipality on

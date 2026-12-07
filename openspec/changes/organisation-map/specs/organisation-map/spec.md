@@ -204,7 +204,7 @@ scenario derived from the facts, not a measurement.
   from the latest scan before the date
 - **When** the "since" overlay is built
 - **Then** the third-party edge is marked `added`, citing the drift
-  rule and the finding IDs of both scans
+  rule, both scan IDs and the new `http.third_party` finding's ID
 
 #### Scenario: No scan before the date
 
