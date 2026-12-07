@@ -14,8 +14,11 @@ phases:
   - {id: answer, name: "Answer first", summary: "seven flows as plain questions, fleet, drift, a public demo page"}
   - {id: demo-map, name: "The organisation as a map", summary: "one clickable picture per organisation, every line proven, for the January 2027 demo"}
 done_means:
-  - {item: "Vision recalibrated with Mark: the five open questions answered", status: open, evidence: "https://github.com/MWest2020/Wanderer/blob/main/docs/explanation/vision-2027-01-demo.md#open-questions"}
-  - {item: "Housekeeping from the December status: stale docs, stray files, dependency pins", status: open, evidence: "https://github.com/MWest2020/Wanderer/blob/main/docs/explanation/status-2026-12.md#what-is-rotting"}
+  # Recalibrated 2026-12-07 (M0) with the defaults of #12 in force; stays open until Mark answers #12.
+  - {item: "Vision recalibrated with Mark: the five open questions answered", status: open, evidence: "https://github.com/MWest2020/Wanderer/issues/12"}
+  # Stale docs and stray files in #13, dependency pins and Dependabot alerts in #14; the front matter review and a hermetic scan-dev project continue in #15.
+  - {item: "Housekeeping from the December status: stale docs, stray files, dependency pins", status: done, evidence: "https://github.com/MWest2020/Wanderer/pull/13"}
+  - {item: "OpenSpec proposal for the map (organisation-map: proposal, design, spec, tasks per milestone)", status: done, evidence: "https://github.com/MWest2020/Wanderer/pull/16"}
   - {item: "A map document per organisation (nodes, edges, facts with finding IDs), generated from the store", status: open, evidence: "https://github.com/MWest2020/Wanderer/blob/main/docs/explanation/vision-2027-01-demo.md#milestones-to-mid-january"}
   - {item: "One self-contained HTML page: the map, click-through to evidence, the 'now' overlay", status: open, evidence: "https://github.com/MWest2020/Wanderer/blob/main/docs/explanation/vision-2027-01-demo.md#milestones-to-mid-january"}
   - {item: "Wand rules that score egress findings, and hosts on the map", status: open, evidence: "https://github.com/MWest2020/Wanderer/blob/main/docs/explanation/vision-2027-01-demo.md#which-rules-produce-facts-on-which-part-of-the-map"}
