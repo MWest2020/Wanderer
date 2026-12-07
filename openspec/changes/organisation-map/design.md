@@ -18,8 +18,8 @@ The map document (`wanderer.map/v1`) holds structure and facts only:
 nodes, edges, facts, gaps. Overlays (`wanderer.map-overlay/v1`) hold
 colour and marks, one per moment (`now`, `since`, `what-if`), and refer
 to node and edge IDs. The HTML page embeds the map and every requested
-overlay; switching overlays is a CSS class on the root, so it works with
-a radio input and no JavaScript.
+overlay; switching overlays uses radio inputs with CSS `:checked` /
+`:has(:checked)` rules, so it works without JavaScript.
 
 Why: the facts do not change when the question changes. Keeping colour
 out of the map document means a "what if" can never leak into the "now"
@@ -29,7 +29,8 @@ picture, and a test can diff two overlays on one map.
 
 Node IDs are `<kind>:<identity key>` (`domain:gemeente.example`,
 `party:as64500`, `party:mailvendor.example`). Edge IDs are
-`<flow>:<from>-><to>`. Nodes and edges are sorted by ID. This makes the
+`<flow>:<from>-><to>`, where flow includes the structural relations
+`member` and `served_by`. Nodes and edges are sorted by ID. This makes the
 document diffable and the generator testable with golden files.
 
 ### 3. Party identity
@@ -58,8 +59,13 @@ public answer (`dns.*`, `tls.*`, `ip.asn`, `http.*`, `transit.hop`,
 `egress.flow.*`) gives `proven`; a rule verdict that combines findings,
 and an egress finding read from configuration, gives `derived`; a
 declaration (the organisation's own domain-to-host mapping, when one is
-added in M3) gives `hypothesis`. The mapping is a table in code with a
-test that every probe ID in `docs/reference/findings.md` has a label.
+added in M3) gives `hypothesis`. The mapping is a table in code. Its
+coverage test reads the probe IDs that the probes and scanner
+correlations in code emit (not only `docs/reference/findings.md`,
+which misses `transit.*`, `egress.flow.*`, the Nextcloud object store
+and identity provider findings, and the scanner correlations such as
+`ip.hosting` and `http.cdn_front`). An unmapped probe ID at run time
+gets `derived` and a gap, never `proven`.
 
 ### 6. Linking a domain to a host (M3)
 
@@ -68,6 +74,11 @@ Only two links are allowed: **derived** when an address in the domain's
 host, and **hypothesis** when the operator declares the link in the
 map's config. Nothing else (same name prefix, same provider) links
 outside to inside.
+
+The agent does not report the host's own addresses today (no inventory
+or egress finding carries them). A host-address finding is therefore a
+prerequisite that belongs to the separate M3 agent change. Until it
+exists, the map supports only the declared, `hypothesis` link.
 
 ## External systems and failure modes
 

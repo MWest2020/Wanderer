@@ -34,9 +34,11 @@ demo milestones:
    the map from the latest assessments: red, amber, green, grey.
 3. **Inside (M3).** Host nodes from agent findings (inventory and
    egress), and a link between a domain and the host behind it only
-   when the evidence supports it. The wand rules over `egress.*` and the
-   agent's "show before send" are a separate change (they touch the rule
-   pack and the agent, not the map).
+   when the evidence supports it: declared by the operator (hypothesis)
+   or, once the agent reports its host's addresses, a shared address
+   (derived). The wand rules over `egress.*`, the agent's "show before
+   send" and that host-address finding are a separate change (they touch
+   the rule pack and the agent, not the map).
 4. **Story (M4).** The "since" overlay (drift between two dates), the
    "what if" overlay (one jurisdiction becomes unavailable; derived, and
    labelled so), and a one-page brief generated from the map and its

@@ -11,7 +11,9 @@ a jurisdiction (ISO country code and whether it is inside the EEA).
 Each edge SHALL have a stable ID, a source and target node, and a flow
 (`hosting`, `mail`, `dns`, `certificate`, `transit`, `third_party`,
 `registration`, `package_origin`, `telemetry`, `container_registry`,
-`object_store`, `identity`, `egress`). The same store SHALL produce a
+`object_store`, `identity`, `egress`), or a structural relation:
+`member` from the organisation to each of its domains and hosts, and
+`served_by` from a domain to the host behind it. The same store SHALL produce a
 byte-identical document apart from the `generated_at` field.
 
 #### Scenario: Organisation with two scanned domains
@@ -80,17 +82,28 @@ its own party node.
 
 #### Scenario: Missing ASN data
 
-- **Given** an `ip.asn` finding without an AS number (GeoIP absent)
+- **Given** an `ip.asn` finding whose address has no AS record in the
+  GeoIP database (AS number 0)
 - **When** the map is built
 - **Then** the host gets its own party node with jurisdiction unknown
 - **And** it is not merged with any other party
+
+#### Scenario: GeoIP not configured
+
+- **Given** a scan with an `ip.unavailable` finding instead of `ip.asn`
+- **When** the map is built
+- **Then** every hosting party has jurisdiction unknown and the domain's
+  `hosting` flow is in `gaps` with reason `no_geoip`
 
 ### Requirement: Verdicts become colours without overclaiming
 
 An overlay SHALL colour each node and edge from the wand verdicts of
 the rules that apply to it: `afhankelijk` red, `voldoende` amber,
 `soeverein` green, `onbekend` grey, structural not-applicable grey and
-dashed. A node or edge SHALL take the worst colour of its rules, with
+dashed. Red, amber, green and grey are semantic names: the page renders
+them with the verdict palette tokens of `internal/ui` (`--afhankelijk`,
+`--voldoende`, `--soeverein`, `--onbekend`), whose actual colours are
+chosen and tested for colour-blind contrast, not new hex values. A node or edge SHALL take the worst colour of its rules, with
 `onbekend` excluded from "worst" as in the assessor. An item with no
 rule result SHALL be grey; "no result" SHALL NOT be green. Each
 coloured item SHALL list the rule ID, the verdict sentence, the finding
@@ -133,6 +146,14 @@ label every item `derived`.
 - **When** the map is built
 - **Then** the egress edge's fact is labelled `derived`, not `proven`
 
+#### Scenario: Probe ID without a label
+
+- **Given** a finding whose probe ID is not in the label table (a probe
+  added later)
+- **When** the map is built
+- **Then** its fact is labelled `derived`, never `proven`
+- **And** the document lists a gap `unlabelled_probe` naming the probe ID
+
 ### Requirement: The map page is one self-contained file
 
 `wanderer map --html <file>` SHALL write one HTML file that embeds its
@@ -157,28 +178,33 @@ verdict as text.
 - **Then** every node and edge with its verdict text and facts is still
   readable as a list under the picture
 
-#### Scenario: More nodes than the free layout handles
+#### Scenario: A column longer than the page
 
 - **Given** an organisation whose map has more than forty nodes
-- **When** the page is rendered
-- **Then** it falls back to the layered layout (organisation, services,
-  parties, jurisdictions) rather than overlapping nodes
+- **When** the page is rendered in the layered layout (organisation,
+  domains and hosts, parties, jurisdictions)
+- **Then** a long column wraps into a second column and no two nodes
+  overlap
+- **And** the evidence list under the picture still lists every node
 
 ### Requirement: Moment overlays for since and what if
 
 `wanderer map --overlay since=<date>` SHALL mark the items that changed
-between the latest scan before that date and the latest scan, from the
-stored drift findings. `wanderer map --overlay what-if=<country>` SHALL
+between the latest scan before that date and the latest scan of each
+domain, by running the existing drift rules (`internal/drift`) on those
+two scans at map time, so it does not depend on drift findings the
+scheduler may or may not have stored. `wanderer map --overlay what-if=<country>` SHALL
 mark every party node in that jurisdiction and every flow that depends
 on one, and SHALL state on the page and in the document that it is a
 scenario derived from the facts, not a measurement.
 
 #### Scenario: A third party appeared
 
-- **Given** a drift finding for a new third-party host since the date
+- **Given** a third-party host present in the latest scan and absent
+  from the latest scan before the date
 - **When** the "since" overlay is built
-- **Then** the third-party edge is marked `added` with the drift
-  finding's ID
+- **Then** the third-party edge is marked `added`, citing the drift
+  rule and the finding IDs of both scans
 
 #### Scenario: No scan before the date
 
@@ -196,11 +222,12 @@ scenario derived from the facts, not a measurement.
 ### Requirement: A one-page brief from the same data
 
 `wanderer map --brief <file>` SHALL write a markdown brief of at most
-one printed page: the organisation, the date of the newest scan, the
+60 lines and 450 words: the organisation, the date of the newest scan, the
 red items (at most five, worst first) each with its remediation
 sentence and how we know (finding count and label), the number of grey
 items, and the "what if" summary when that overlay was requested. The
-brief SHALL contain no statement that is not in the map document.
+brief SHALL contain no statement that is not in the map document or
+its overlays.
 
 #### Scenario: Organisation without red items
 
@@ -208,3 +235,16 @@ brief SHALL contain no statement that is not in the map document.
 - **When** the brief is written
 - **Then** it says no proven dependency was found and names the number
   of grey items, rather than calling the organisation sovereign
+
+#### Scenario: Nothing assessed
+
+- **Given** an organisation none of whose scans has a stored assessment
+- **When** the brief is written
+- **Then** it says that nothing was assessed and lists no red, amber or
+  green item
+
+#### Scenario: Output path not writable
+
+- **Given** a `--brief` path in a directory that does not exist
+- **When** the command runs
+- **Then** it exits non-zero naming the path and leaves no partial file

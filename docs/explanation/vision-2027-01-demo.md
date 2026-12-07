@@ -210,6 +210,7 @@ of the open questions. What holds, and what moved:
 | Layout | free graph, layered layout as fallback | layered layout (organisation, domains and hosts, parties, jurisdictions) by default; no free graph for January | deterministic, readable at any size, and testable with golden files |
 | When two findings are one party | the main risk of M1 | a fixed identity key per party kind (AS number, registrable domain, issuer organisation, registry host); never by similar names | a wrong merge is a claim the evidence does not make; a split is visible and honest |
 | Fixture | a fictional municipality on example domains | the same, on reserved names only: RFC 2606 domains, RFC 5737 and RFC 3849 address ranges, private-use AS numbers | names no real party, works offline |
+| Linking a domain to its host (M3) | "without guessing" | a shared address (derived) needs a host-address finding the agent does not emit today; it joins the M3 agent change, and until then only a declared link (hypothesis) is drawn | the agent reports inventory and egress, not its own addresses |
 | Toolchain | Go 1.25 | Go 1.25 until after the demo | the newest releases of five dependencies need Go 1.26; nothing for the demo does |
 | Map specification | this page | the OpenSpec change `organisation-map` (proposal, design, spec, tasks per milestone) | M0 deliverable |
 
