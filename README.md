@@ -88,7 +88,7 @@ Wanderer covers three observation modi end-to-end:
   single global timeout, with an SSRF guard that refuses private and
   cloud-metadata addresses unless explicitly allowed.
 - **Inventory** — `wanderer agent` reports host-side findings
-  (systemd, dpkg/rpm, Nextcloud opt-in, Docker placeholder) to a
+  (systemd, dpkg/rpm, Docker containers and images, Nextcloud opt-in) to a
   central core via HMAC-signed HTTPS, or writes them straight into a
   shared SQLite file in local mode.
 - **Egress** — agent-side classification of where data leaves the

@@ -1,13 +1,13 @@
 ---
 status: draft
-last_reviewed: 2026-07-12
+last_reviewed: 2026-12-07
 ---
 
 # Wanderer documentation
 
 Wanderer is a passive sovereignty-posture scanner: it observes what a
 public-facing deployment exposes — TLS chains, egress destinations,
-host configuration — and turns that into findings and DICTU scores you
+host configuration — and turns that into findings and wand scores you
 can act on. This is the documentation set; the project-level
 [`README`](../README.md) covers what Wanderer is and why it exists, and
 spec-driven change proposals live in [`openspec/`](../openspec/).
@@ -42,7 +42,7 @@ merits.
 - [**Findings reference**](reference/findings.md) — every ProbeID,
   severity, and attribute shape. Use this when interpreting output or
   when writing code that consumes findings.
-- [**Assessor**](reference/assessor.md) — how DICTU scores are produced
+- [**Assessor**](reference/assessor.md) — how wand scores are produced
   from findings, how to read an Assessment, and how to extend the rule
   set.
 - [**Exporters**](reference/exporters.md) — CSV and JSONL export from

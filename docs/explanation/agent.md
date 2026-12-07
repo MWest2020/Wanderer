@@ -1,6 +1,6 @@
 ---
 status: draft
-last_reviewed: 2026-07-12
+last_reviewed: 2026-12-07
 ---
 
 # Wanderer agent
@@ -17,8 +17,16 @@ a parallel data path.
 | ---------- | ---------------------------------------------- | --------------------------- |
 | `systemd`  | `systemctl list-units --type=service --output=json` | `inventory.systemd.service` |
 | `packages` | `dpkg-query -W` and/or `rpm -qa`              | `inventory.packages.dpkg` / `inventory.packages.rpm` |
-| `docker`   | placeholder — emits `inventory.docker.unavailable` until the full Docker socket integration ships in a follow-up | — |
+| `docker`   | Docker Engine API over the unix socket, GET requests only (`/containers/json`, `/images/json`) | `inventory.docker.container` / `inventory.docker.image` |
 | `nextcloud`| `occ app:list --output=json` (opt-in)          | `inventory.nextcloud.app`   |
+
+Next to the inspectors, the opt-in **egress probe** reports where data
+leaves the host (object storage, databases, mail relays, identity
+providers, log shippers, webhooks), read from configuration files,
+process environments and systemd units, with every value passed
+through a redactor first. With eBPF enabled it also reports runtime
+connections. See [Egress](../reference/egress.md) and
+[ADR-0010](adr/0010-ebpf-flow-probe.md).
 
 Inspectors that cannot run on the current host (binary not in PATH,
 socket missing, permission denied) emit a single
@@ -182,7 +190,7 @@ and skipped so it does not block the drain forever.
 - Run as a `systemd` service. SIGTERM stops the agent cleanly between
   inspector batches.
 - Check `wanderer assess <scan-id>` after each agent batch to confirm
-  the inventory data raises Completeness on relevant DICTU dimensions.
+  the inventory data raises Completeness on the relevant wand dimensions.
 - For development: `wanderer agent --once --config example-agent.yaml`
   with a `mode: local` config and an inline SQLite file gives you the
   full pipeline in one process invocation.
