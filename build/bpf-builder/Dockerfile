@@ -32,6 +32,12 @@ RUN dnf install -y --setopt=install_weak_deps=False \
 # Install bpf2go at a pinned version. cilium/ebpf v0.16.0 is the
 # stable line as of 2026-04; pin so reproducible regenerations
 # stay byte-identical across hosts.
+#
+# The runtime library in go.mod moved to v0.22.0 on 2026-12-07 while
+# this generator stays on v0.16.0, on purpose: bpf2go v0.22.0 needs
+# Go 1.25 and Fedora 42 ships Go 1.24. The committed v0.16.0 bindings
+# build and pass their tests against the v0.22.0 runtime. Move the
+# generator together with the builder's Go version, and regenerate.
 ENV GOFLAGS=-mod=mod
 RUN go install github.com/cilium/ebpf/cmd/bpf2go@v0.16.0
 ENV PATH=$PATH:/root/go/bin
