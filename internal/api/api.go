@@ -49,7 +49,9 @@ func RouterWithSecrets(st *store.Store, sc *scanner.Scanner, logger *slog.Logger
 func RouterWithImportToken(st *store.Store, sc *scanner.Scanner, logger *slog.Logger, secrets AgentSecrets, importToken string) http.Handler {
 	r := chi.NewRouter()
 	r.Use(middleware.RequestID)
-	r.Use(middleware.RealIP)
+	// No middleware.RealIP: nothing here reads the client address, and
+	// RealIP rewrites RemoteAddr from client-controlled headers (chi
+	// v5.5.0 deprecated it for that reason).
 	r.Use(slogMiddleware(logger))
 	r.Use(middleware.Recoverer)
 

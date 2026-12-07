@@ -9,6 +9,46 @@ once a first release is cut. Until then every entry lives under
 
 ## [Unreleased]
 
+### Changed
+
+- **Dependencies refreshed** (M0 housekeeping, from the December status).
+  Go, all on the latest release that still builds with Go 1.25:
+  `cilium/ebpf` v0.16.0 → v0.22.0, `coreos/go-oidc/v3` v3.18.0 → v3.22.0,
+  `go-chi/chi/v5` v5.2.5 → v5.5.0, `go-jose/go-jose/v4` v4.1.4 → v4.1.8
+  (now a direct requirement; the OIDC tests import it),
+  `prometheus/client_golang` v1.23.2 →
+  v1.24.1, `go.yaml.in/yaml/v2` v2.4.2 → v2.4.5, `golang.org/x/crypto`
+  v0.50.0 → v0.55.0, `golang.org/x/net` v0.53.0 → v0.58.0,
+  `modernc.org/sqlite` v1.49.1 → v1.59.0. Newer releases of
+  `client_golang`, `x/crypto`, `x/net`, `x/oauth2` and `sqlite` require
+  Go 1.26; moving the toolchain is its own change. Playwright 1.59.1 →
+  1.65.1 (1.65.2 is less than two weeks old). The eBPF generator in
+  `build/bpf-builder` stays on bpf2go v0.16.0 until that image has Go
+  1.25 (see the note there). Outside the tree, Dependabot alerts are now
+  switched on in the repository settings; the 20 alerts they raised on
+  `main` are all fixed by these versions.
+
+### Removed
+
+- **Stray files in the repository root** (M0 housekeeping, from the
+  December status): `run-report.json`, `.habitat/`, `.scratch-genhtpasswd/`,
+  `scratch-genhtpasswd-tmp/`, `tmp_contrast/` (a throwaway Go package that
+  CI compiled and tested) and `tmp_contrast.py`. `.gitignore` keeps them
+  out from now on.
+- **`middleware.RealIP` in the API router.** chi v5.5.0 deprecates it: it
+  rewrites `RemoteAddr` from client-controlled headers. Nothing in
+  Wanderer reads the client address, so it goes rather than being
+  replaced.
+
+### Fixed
+
+- **Stale documentation.** `docs/explanation/agent.md` and the README no
+  longer call the Docker inspector a placeholder (it lists containers and
+  images and has wand rules), the agent page names the egress probe, and
+  `docs/index.md` says wand scores instead of DICTU scores. The task note
+  `tasks/2026-09-22-cli-assess-correlatie.md` is closed: its fix and test
+  were already in the code.
+
 ### Added
 
 - **OpenSpec change `organisation-map`** (milestone M0 of the January

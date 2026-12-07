@@ -47,3 +47,11 @@ internal/probe/egress/flow/bpf/vmlinux.h
 tests/playwright/node_modules/
 tests/playwright/playwright-report/
 tests/playwright/test-results/
+
+# Local scratch that once slipped into the tree (removed 2026-12-07):
+# run reports, habitat run output, one-off helper programs.
+/run-report.json
+/.habitat/
+/.scratch-*/
+/scratch-*/
+/tmp_*
